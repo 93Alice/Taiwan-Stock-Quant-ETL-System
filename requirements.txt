@@ -1,0 +1,54 @@
+# ============================================================
+# Taiwan Stock Quant ETL System — Python Dependencies
+# ============================================================
+# 依賴套件依功能分組，版本為建議的最低相容版本。
+# 安裝：pip install -r requirements.txt
+# ============================================================
+
+
+# ------------------------------------------------------------
+# Web Framework & API Server
+# ------------------------------------------------------------
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+
+
+# ------------------------------------------------------------
+# Database — ORM & Driver
+# ------------------------------------------------------------
+sqlalchemy>=2.0.0
+psycopg2-binary>=2.9.9          # PostgreSQL driver (binary 版，免編譯)
+python-dotenv>=1.0.0             # 讀取 .env 環境變數 (db_config.py)
+
+
+# ------------------------------------------------------------
+# Data Processing
+# ------------------------------------------------------------
+pandas>=2.0.0
+numpy>=1.26.0
+polars>=0.20.0                   # research_table_repository load_research_table()
+connectorx>=0.3.2                # polars read_database engine，高效 DB 讀取
+pyarrow>=15.0.0                  # Polars ↔ Pandas 互轉底層依賴
+
+
+# ------------------------------------------------------------
+# HTTP Crawling
+# ------------------------------------------------------------
+requests>=2.31.0
+urllib3>=2.0.0                   # requests 底層，SSL 驗證控制
+fake-useragent>=1.5.0            # BaseCrawler 隨機 User-Agent
+beautifulsoup4>=4.12.0           # FinancialCrawler HTML 解析
+lxml>=5.1.0                      # BeautifulSoup 解析器後端
+
+
+# ------------------------------------------------------------
+# Scheduler
+# ------------------------------------------------------------
+apscheduler>=3.10.0              # SchedulerManager BlockingScheduler / ProcessPoolExecutor
+pytz>=2024.1                     # 時區設定 Asia/Taipei (scheduler_config.py)
+
+
+# ------------------------------------------------------------
+# Backtest & Quantitative
+# ------------------------------------------------------------
+scipy>=1.12.0                    # 統計計算 (Monte Carlo / 績效分析)
